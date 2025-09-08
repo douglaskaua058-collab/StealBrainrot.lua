@@ -1,0 +1,31 @@
+
+-- LocalScript para Delta Executor
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+-- Posição da sua "teleporte instantâneo" (sua base)
+local teleportPosition = Vector3.new(0, 10, 0) -- substitua pelos valores da sua base
+
+-- Criar GUI com botão
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "StealPanel"
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local stealButton = Instance.new("TextButton")
+stealButton.Size = UDim2.new(0, 80, 0, 80)
+stealButton.Position = UDim2.new(0.9, 0, 0.1, 0)
+stealButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+stealButton.Text = "Steal"
+stealButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+stealButton.TextScaled = true
+stealButton.AutoButtonColor = true
+stealButton.Parent = screenGui
+stealButton.BorderSizePixel = 0
+stealButton.Style = Enum.ButtonStyle.RobloxRoundButton
+
+-- Função para teletransportar Brainrots de outros players
+local function teleportBrainrots()
+    for _, otherPlayer in pairs(game.Players:GetPlayers()) do
+        if otherPlayer ~= player then
+            local brainrot = otherPlayer:FindFirstChil
